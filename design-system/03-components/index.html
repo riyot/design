@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System · À l'ombre des vivants</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--adv-font-body);
+    color: var(--adv-text-primary);
+    background: var(--adv-paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc-layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+
+  .doc-sidebar {
+    background: var(--adv-ink); color: var(--adv-paper);
+    padding: 32px 28px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .doc-sidebar-brand {
+    font-family: var(--adv-font-display); font-weight: 700;
+    font-size: 20px; text-transform: uppercase; line-height: 1.1; margin: 0 0 6px;
+  }
+  .doc-sidebar-version {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--adv-neutral-400); margin: 0 0 40px;
+  }
+  .doc-nav-group { margin-bottom: 32px; }
+  .doc-nav-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--adv-neutral-400); margin: 0 0 12px;
+  }
+  .doc-nav-list { list-style: none; padding: 0; margin: 0; }
+  .doc-nav-list li + li { margin-top: 4px; }
+  .doc-nav-list a {
+    display: block; color: var(--adv-neutral-300); text-decoration: none;
+    font-size: 14px; padding: 6px 10px; margin-left: -10px;
+    border-radius: 4px; transition: background .15s, color .15s;
+  }
+  .doc-nav-list a:hover { background: var(--adv-neutral-800); color: var(--adv-paper); }
+
+  .doc-main { padding: 64px 80px; max-width: 1100px; }
+  .doc-section { margin-bottom: 96px; scroll-margin-top: 32px; }
+  .doc-section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--adv-text-tertiary); margin: 0 0 8px;
+  }
+  .doc-section-title {
+    font-family: var(--adv-font-display); font-weight: 600; font-size: 56px;
+    letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 16px; line-height: 1;
+  }
+  .doc-section-intro {
+    font-size: 18px; line-height: 1.6; color: var(--adv-text-secondary);
+    max-width: 640px; margin: 0 0 48px;
+  }
+  .doc-subsection { margin-bottom: 56px; }
+  .doc-subsection-title {
+    font-family: var(--adv-font-display); font-weight: 500; font-size: 24px;
+    text-transform: uppercase; margin: 0 0 12px;
+    border-top: 1px solid var(--adv-ink); padding-top: 24px;
+  }
+  .doc-subsection-desc {
+    font-size: 15px; line-height: 1.6; color: var(--adv-text-secondary);
+    margin: 0 0 24px; max-width: 640px;
+  }
+
+  .doc-demo {
+    border: 1px solid var(--adv-border-default); border-radius: 4px;
+    overflow: hidden; margin-bottom: 12px;
+  }
+  .doc-demo-preview {
+    padding: 40px; background: var(--adv-paper);
+    border-bottom: 1px solid var(--adv-border-default);
+  }
+  .doc-demo-code {
+    margin: 0; padding: 20px; background: var(--adv-neutral-50);
+    font-family: var(--adv-font-mono), monospace; font-size: 13px;
+    line-height: 1.6; overflow-x: auto; color: var(--adv-neutral-800);
+  }
+
+  .doc-palette {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .doc-color {
+    border: 1px solid var(--adv-border-default); border-radius: 4px; overflow: hidden;
+  }
+  .doc-color-swatch { height: 100px; border-bottom: 1px solid var(--adv-border-default); }
+  .doc-color-info { padding: 12px 14px; font-size: 13px; }
+  .doc-color-name { font-weight: 600; margin-bottom: 2px; }
+  .doc-color-value {
+    color: var(--adv-text-secondary);
+    font-family: var(--adv-font-mono), monospace; font-size: 12px;
+  }
+
+  .doc-scale { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .doc-scale th, .doc-scale td {
+    padding: 14px 16px; text-align: left;
+    border-bottom: 1px solid var(--adv-border-default);
+  }
+  .doc-scale th {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--adv-text-secondary);
+    border-bottom-color: var(--adv-ink);
+  }
+  .doc-scale td:first-child {
+    font-family: var(--adv-font-mono), monospace; font-size: 13px;
+  }
+
+  .doc-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  .doc-rule { padding: 20px; border: 1px solid var(--adv-border-default); border-radius: 4px; }
+  .doc-rule-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .doc-rule.do .doc-rule-label { color: var(--adv-success); }
+  .doc-rule.dont .doc-rule-label { color: var(--adv-error); }
+  .doc-rule.do .doc-rule-label::before { content: "✓"; font-size: 14px; }
+  .doc-rule.dont .doc-rule-label::before { content: "✕"; font-size: 14px; }
+
+  .doc-icons {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px;
+  }
+  .doc-icon-cell {
+    border: 1px solid var(--adv-border-default); border-radius: 4px;
+    padding: 20px 12px; text-align: center;
+    font-size: 12px; color: var(--adv-text-secondary);
+  }
+  .doc-icon-cell svg { display: block; margin: 0 auto 10px; width: 24px; height: 24px; }
+
+  /* Classes composants utilisées dans les previews */
+  .adv-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--adv-font-body); font-size: 15px; font-weight: 600;
+    padding: 12px 20px; border-radius: 4px;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .adv-btn-primary { background: var(--adv-ink); color: var(--adv-paper); }
+  .adv-btn-primary:hover:not(:disabled) { background: var(--adv-neutral-800); }
+  .adv-btn-secondary { background: transparent; color: var(--adv-ink); border-color: var(--adv-ink); }
+  .adv-btn-secondary:hover:not(:disabled) { background: var(--adv-ink); color: var(--adv-paper); }
+  .adv-btn-ghost { background: transparent; color: var(--adv-ink); }
+  .adv-btn-ghost:hover:not(:disabled) { background: var(--adv-neutral-100); }
+  .adv-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  @keyframes adv-doc-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+    70%  { box-shadow: 0 0 0 20px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 20px rgba(34,197,94,0); }
+  }
+  @keyframes adv-doc-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 900px) {
+    .doc-layout { grid-template-columns: 1fr; }
+    .doc-sidebar { position: static; height: auto; }
+    .doc-main { padding: 40px 24px; }
+    .doc-section-title { font-size: 40px; }
+    .doc-rules { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="doc-layout">
+  <aside class="doc-sidebar">
+    <h1 class="doc-sidebar-brand">À l'ombre<br>des vivants</h1>
+    <p class="doc-sidebar-version">Design System · v1.0</p>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Introduction</p>
+      <ul class="doc-nav-list">
+        <li><a href="#intro">Principes</a></li>
+        <li><a href="#usage">Comment utiliser</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Foundations</p>
+      <ul class="doc-nav-list">
+        <li><a href="#colors">Couleurs</a></li>
+        <li><a href="#typography">Typographie</a></li>
+        <li><a href="#spacing">Espacements</a></li>
+        <li><a href="#layout">Grilles & layout</a></li>
+        <li><a href="#borders">Bordures & rayons</a></li>
+        <li><a href="#motion">Mouvement</a></li>
+        <li><a href="#icons">Iconographie</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Composants</p>
+      <ul class="doc-nav-list">
+        <li><a href="#buttons">Boutons</a></li>
+        <li><a href="#labels">Labels & badges</a></li>
+        <li><a href="#show-card">Carte spectacle</a></li>
+        <li><a href="#credits">Crédits distribution</a></li>
+        <li><a href="#dates">Tableau de dates</a></li>
+        <li><a href="#marquee">Bande défilante</a></li>
+        <li><a href="#map">Carte géographique</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Patterns</p>
+      <ul class="doc-nav-list">
+        <li><a href="#pattern-contact">Page contact</a></li>
+        <li><a href="#pattern-show">Page spectacle</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Contenu</p>
+      <ul class="doc-nav-list">
+        <li><a href="#voice">Ton de voix</a></li>
+        <li><a href="#writing">Règles éditoriales</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Accessibilité</p>
+      <ul class="doc-nav-list">
+        <li><a href="#a11y">Principes & checklist</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Supports</p>
+      <ul class="doc-nav-list">
+        <li><a href="../05-papier/dossier-artistique.html">Dossier artistique</a></li>
+        <li><a href="../05-papier/programme-salle.html">Programme de salle</a></li>
+        <li><a href="../06-social/posts-spectacle.html">Posts Instagram</a></li>
+        <li><a href="../06-social/stories-date.html">Stories Instagram</a></li>
+        <li><a href="../07-exemples/page-contact.html">Exemple · page contact</a></li>
+        <li><a href="../07-exemples/page-spectacle.html">Exemple · page spectacle</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-nav-group">
+      <p class="doc-nav-title">Gouvernance</p>
+      <ul class="doc-nav-list">
+        <li><a href="#governance">Mise à jour du système</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+
+    <!-- INTRO -->
+    <section id="intro" class="doc-section">
+      <p class="doc-section-label">00 · Introduction</p>
+      <h2 class="doc-section-title">Le système</h2>
+      <p class="doc-section-intro">
+        Ce design system est la boîte à outils visuelle et éditoriale de la Compagnie À l'ombre des vivants. Il a été construit pour permettre à toute personne, designer ou non, de produire des supports cohérents sans réinventer les règles.
+      </p>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Nos quatre principes</h3>
+        <p class="doc-subsection-desc">
+          Toute décision de design doit pouvoir se justifier par l'un de ces principes. En cas de conflit, c'est l'ordre qui tranche.
+        </p>
+        <ol style="padding-left: 20px; line-height: 1.8;">
+          <li><strong>Éditorial avant décoratif.</strong> Une page de théâtre est d'abord un texte à lire. La typo, l'espace et la hiérarchie priment sur l'ornement.</li>
+          <li><strong>Brut avant lissé.</strong> On assume les bordures fines, les contrastes francs, les marges généreuses. On évite les ombres portées, les dégradés, les arrondis excessifs.</li>
+          <li><strong>Vivant avant figé.</strong> Le point vert qui pulse, la bande qui défile : notre design respire. L'animation dit que quelqu'un est là, derrière.</li>
+          <li><strong>Populaire avant élitiste.</strong> Nos interfaces doivent être lisibles par une grand-mère à Bagnolet et par un programmateur à Avignon.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- USAGE -->
+    <section id="usage" class="doc-section">
+      <p class="doc-section-label">01 · Prise en main</p>
+      <h2 class="doc-section-title">Comment utiliser</h2>
+      <p class="doc-section-intro">
+        Trois étapes : importer les tokens, utiliser les classes sémantiques, assembler les composants.
+      </p>
+      <pre class="doc-demo-code">&lt;!-- 1. Importer les tokens --&gt;
+&lt;link rel="stylesheet" href="adv-tokens.css"&gt;
+
+&lt;!-- 2. Utiliser les classes sémantiques --&gt;
+&lt;h1 class="adv-h1"&gt;Nous contacter&lt;/h1&gt;
+&lt;p class="adv-body"&gt;Texte courant en Cabin.&lt;/p&gt;
+
+&lt;!-- 3. Assembler les composants depuis la doc --&gt;
+&lt;button class="adv-btn adv-btn-primary"&gt;En savoir plus&lt;/button&gt;</pre>
+    </section>
+
+    <!-- COULEURS -->
+    <section id="colors" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Couleurs</h2>
+      <p class="doc-section-intro">
+        L'identité repose sur le noir encre et le blanc papier. Les gris structurent la hiérarchie. Les couleurs sémantiques sont réservées aux signaux — jamais à la décoration.
+      </p>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Primaires</h3>
+        <div class="doc-palette">
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#0a0a0a"></div><div class="doc-color-info"><div class="doc-color-name">Ink</div><div class="doc-color-value">#0a0a0a</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#fff;border-bottom:1px solid #e5e5e5"></div><div class="doc-color-info"><div class="doc-color-name">Paper</div><div class="doc-color-value">#ffffff</div></div></div>
+        </div>
+      </div>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Neutres</h3>
+        <p class="doc-subsection-desc">11 nuances pour construire toutes les hiérarchies. 50 à 200 : fonds / bordures. 400 à 600 : textes secondaires. 700 à 950 : textes alternatifs.</p>
+        <div class="doc-palette">
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#fafafa;border-bottom:1px solid #e5e5e5"></div><div class="doc-color-info"><div class="doc-color-name">neutral-50</div><div class="doc-color-value">#fafafa</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#f2f2f2"></div><div class="doc-color-info"><div class="doc-color-name">neutral-100</div><div class="doc-color-value">#f2f2f2</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#e5e5e5"></div><div class="doc-color-info"><div class="doc-color-name">neutral-200</div><div class="doc-color-value">#e5e5e5</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#d4d4d4"></div><div class="doc-color-info"><div class="doc-color-name">neutral-300</div><div class="doc-color-value">#d4d4d4</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#a3a3a3"></div><div class="doc-color-info"><div class="doc-color-name">neutral-400</div><div class="doc-color-value">#a3a3a3</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#737373"></div><div class="doc-color-info"><div class="doc-color-name">neutral-500</div><div class="doc-color-value">#737373</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#525252"></div><div class="doc-color-info"><div class="doc-color-name">neutral-600</div><div class="doc-color-value">#525252</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#404040"></div><div class="doc-color-info"><div class="doc-color-name">neutral-700</div><div class="doc-color-value">#404040</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#262626"></div><div class="doc-color-info"><div class="doc-color-name">neutral-800</div><div class="doc-color-value">#262626</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#171717"></div><div class="doc-color-info"><div class="doc-color-name">neutral-900</div><div class="doc-color-value">#171717</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#0a0a0a"></div><div class="doc-color-info"><div class="doc-color-name">neutral-950</div><div class="doc-color-value">#0a0a0a</div></div></div>
+        </div>
+      </div>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Sémantiques</h3>
+        <p class="doc-subsection-desc">Usage strictement fonctionnel : statut, signalement. Jamais comme couleur de marque.</p>
+        <div class="doc-palette">
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#22c55e"></div><div class="doc-color-info"><div class="doc-color-name">Success</div><div class="doc-color-value">#22c55e · vert vivant</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#f59e0b"></div><div class="doc-color-info"><div class="doc-color-name">Warning</div><div class="doc-color-value">#f59e0b</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#ef4444"></div><div class="doc-color-info"><div class="doc-color-name">Error</div><div class="doc-color-value">#ef4444</div></div></div>
+          <div class="doc-color"><div class="doc-color-swatch" style="background:#3b82f6"></div><div class="doc-color-info"><div class="doc-color-name">Info</div><div class="doc-color-value">#3b82f6</div></div></div>
+        </div>
+      </div>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Règles d'usage</h3>
+        <div class="doc-rules">
+          <div class="doc-rule do">
+            <p class="doc-rule-label">À faire</p>
+            <p style="margin:0;font-size:14px;line-height:1.6">Utiliser le vert success uniquement pour le point « Disponible », les confirmations et validations.</p>
+          </div>
+          <div class="doc-rule dont">
+            <p class="doc-rule-label">À éviter</p>
+            <p style="margin:0;font-size:14px;line-height:1.6">Couleurs sémantiques comme accents décoratifs, boutons CTA ou fonds de section.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHIE -->
+    <section id="typography" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Typographie</h2>
+      <p class="doc-section-intro">
+        Deux polices, une règle stricte : Oswald en capitales pour les titres, Cabin pour tout le reste. Jamais d'autre police.
+      </p>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Oswald · titres</h3>
+        <p class="doc-subsection-desc">Condensée, verticale, toujours en capitales. Graisses : 500, 600, 700.</p>
+        <div class="doc-demo">
+          <div class="doc-demo-preview">
+            <div class="adv-display-hero" style="margin-bottom: 24px;">Nous contacter</div>
+            <div class="adv-h1" style="margin-bottom: 16px;">Titre principal h1</div>
+            <div class="adv-h2" style="margin-bottom: 16px;">Titre secondaire h2</div>
+            <div class="adv-h3">Titre tertiaire h3</div>
+          </div>
+          <pre class="doc-demo-code">&lt;h1 class="adv-display-hero"&gt;Nous contacter&lt;/h1&gt;
+&lt;h1 class="adv-h1"&gt;Titre principal h1&lt;/h1&gt;
+&lt;h2 class="adv-h2"&gt;Titre secondaire h2&lt;/h2&gt;
+&lt;h3 class="adv-h3"&gt;Titre tertiaire h3&lt;/h3&gt;</pre>
+        </div>
+      </div>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Cabin · texte</h3>
+        <p class="doc-subsection-desc">Lisible sur tous écrans, humaine, ronde juste ce qu'il faut. Graisses : 400, 500, 600.</p>
+        <div class="doc-demo">
+          <div class="doc-demo-preview">
+            <p class="adv-lede" style="margin-bottom:20px">Lede · texte d'accroche pour introduire une page ou une section. Taille 22 px, Cabin 400.</p>
+            <p class="adv-body" style="margin-bottom:20px">Corps courant · taille par défaut pour tous les textes. Cabin 400, 16 px, interlignage 1.5.</p>
+            <p class="adv-body-long" style="margin-bottom:20px">Corps long · pour les textes de lecture étendus (dossiers, biographies, notes d'intention). Interlignage 1.65 et largeur limitée à 640 px pour le confort de lecture.</p>
+            <p class="adv-body-small" style="margin-bottom:20px">Corps petit · métadonnées, légendes, mentions de contexte.</p>
+            <p class="adv-caption" style="margin-bottom:20px">Caption · crédits photo, mentions légales, 12 px.</p>
+            <p class="adv-label">Label en capitales</p>
+          </div>
+          <pre class="doc-demo-code">&lt;p class="adv-lede"&gt;...&lt;/p&gt;
+&lt;p class="adv-body"&gt;...&lt;/p&gt;
+&lt;p class="adv-body-long"&gt;...&lt;/p&gt;
+&lt;p class="adv-body-small"&gt;...&lt;/p&gt;
+&lt;p class="adv-caption"&gt;...&lt;/p&gt;
+&lt;p class="adv-label"&gt;...&lt;/p&gt;</pre>
+        </div>
+      </div>
+
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Échelle de tailles</h3>
+        <table class="doc-scale">
+          <thead><tr><th>Token</th><th>Valeur</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td>font-size-xs</td><td>12 px</td><td>Captions, micro-labels</td></tr>
+            <tr><td>font-size-sm</td><td>14 px</td><td>Texte secondaire</td></tr>
+            <tr><td>font-size-base</td><td>16 px</td><td>Corps par défaut</td></tr>
+            <tr><td>font-size-md</td><td>18 px</td><td>Texte long</td></tr>
+            <tr><td>font-size-lg</td><td>22 px</td><td>Lede, sous-titres</td></tr>
+            <tr><td>font-size-xl</td><td>32 px</td><td>h3</td></tr>
+            <tr><td>font-size-2xl</td><td>48 px</td><td>h2</td></tr>
+            <tr><td>font-size-3xl</td><td>72 px</td><td>h1</td></tr>
+            <tr><td>font-size-4xl</td><td>112 px</td><td>Display</td></tr>
+            <tr><td>font-size-5xl</td><td>160 px</td><td>Hero géant, affiches</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ESPACEMENTS -->
+    <section id="spacing" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Espacements</h2>
+      <p class="doc-section-intro">
+        Échelle basée sur une unité de 4 px. Toute marge, tout padding est un multiple de 4.
+      </p>
+      <table class="doc-scale">
+        <thead><tr><th>Token</th><th>Valeur</th><th>Échelle</th></tr></thead>
+        <tbody>
+          <tr><td>space-1</td><td>4 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:4px"></span></td></tr>
+          <tr><td>space-2</td><td>8 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:8px"></span></td></tr>
+          <tr><td>space-3</td><td>12 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:12px"></span></td></tr>
+          <tr><td>space-4</td><td>16 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:16px"></span></td></tr>
+          <tr><td>space-6</td><td>24 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:24px"></span></td></tr>
+          <tr><td>space-8</td><td>32 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:32px"></span></td></tr>
+          <tr><td>space-12</td><td>48 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:48px"></span></td></tr>
+          <tr><td>space-16</td><td>64 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:64px"></span></td></tr>
+          <tr><td>space-20</td><td>80 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:80px"></span></td></tr>
+          <tr><td>space-24</td><td>96 px</td><td><span style="display:inline-block;height:8px;background:var(--adv-ink);width:96px"></span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- LAYOUT -->
+    <section id="layout" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Grilles & layout</h2>
+      <p class="doc-section-intro">Quatre largeurs de conteneurs. Breakpoints standards mobile / tablette / desktop.</p>
+      <table class="doc-scale">
+        <thead><tr><th>Token</th><th>Valeur</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>container-sm</td><td>640 px</td><td>Texte long seul</td></tr>
+          <tr><td>container-md</td><td>900 px</td><td>Contenu éditorial</td></tr>
+          <tr><td>container-lg</td><td>1200 px</td><td>Page complète</td></tr>
+          <tr><td>container-xl</td><td>1440 px</td><td>Largeur max</td></tr>
+          <tr><td>bp-mobile</td><td>≥ 480 px</td><td>Téléphones</td></tr>
+          <tr><td>bp-tablet</td><td>≥ 768 px</td><td>Tablettes</td></tr>
+          <tr><td>bp-desktop</td><td>≥ 1024 px</td><td>Laptops</td></tr>
+          <tr><td>bp-large</td><td>≥ 1440 px</td><td>Grands écrans</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BORDURES -->
+    <section id="borders" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Bordures & rayons</h2>
+      <p class="doc-section-intro">
+        Épaisseur standard : 1 px. Rayons contenus (2 à 8 px). Jamais de bords ronds excessifs.
+      </p>
+      <table class="doc-scale">
+        <thead><tr><th>Token</th><th>Valeur</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>border-hairline</td><td>1 px</td><td>Toutes bordures par défaut</td></tr>
+          <tr><td>border-thin</td><td>2 px</td><td>Focus, accents</td></tr>
+          <tr><td>border-medium</td><td>3 px</td><td>Séparateurs marqués</td></tr>
+          <tr><td>radius-sm</td><td>2 px</td><td>Champs de formulaire</td></tr>
+          <tr><td>radius-md</td><td>4 px</td><td>Boutons, cartes</td></tr>
+          <tr><td>radius-lg</td><td>8 px</td><td>Modales</td></tr>
+          <tr><td>radius-full</td><td>9999 px</td><td>Pastilles, points</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- MOUVEMENT -->
+    <section id="motion" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Mouvement</h2>
+      <p class="doc-section-intro">
+        Le mouvement est au cœur de la marque (« vivant avant figé »). Toujours organique, respectant strictement <code>prefers-reduced-motion</code>.
+      </p>
+      <table class="doc-scale">
+        <thead><tr><th>Token</th><th>Valeur</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>duration-instant</td><td>100 ms</td><td>Hover, focus</td></tr>
+          <tr><td>duration-fast</td><td>200 ms</td><td>Micro-interactions</td></tr>
+          <tr><td>duration-base</td><td>300 ms</td><td>Transitions standard</td></tr>
+          <tr><td>duration-slow</td><td>500 ms</td><td>Apparitions</td></tr>
+          <tr><td>duration-slower</td><td>800 ms</td><td>Animations narratives</td></tr>
+          <tr><td>ease-out-soft</td><td>cubic-bezier(.33,0,.15,1)</td><td>Défaut organique</td></tr>
+          <tr><td>ease-out-emphatic</td><td>cubic-bezier(.4,0,.2,1)</td><td>Apparitions marquées</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ICÔNES -->
+    <section id="icons" class="doc-section">
+      <p class="doc-section-label">Foundations</p>
+      <h2 class="doc-section-title">Iconographie</h2>
+      <p class="doc-section-intro">
+        Style mono-trait 1,6 px, carré 24×24, angles arrondis. Toutes les icônes sont des SVG inline en <code>currentColor</code>.
+      </p>
+      <div class="doc-icons">
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3.5 6L12 13L20.5 6" stroke-linecap="round"/></svg>
+          mail
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg>
+          instagram
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L12 22M2 12L22 12" stroke-linecap="round"/></svg>
+          plus
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12L12 5L19 12M12 5L12 22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          arrow-up
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M17 7H9M17 7V15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          external
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          location
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          calendar
+        </div>
+        <div class="doc-icon-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+          clock
+        </div>
+      </div>
+      <p style="margin-top: 24px; font-size: 14px; color: var(--adv-text-secondary);">
+        Pour un jeu plus complet : <strong>Lucide Icons</strong> ou <strong>Phosphor Icons</strong> en variante « regular », épaisseur 1,6 px.
+      </p>
+    </section>
+
+    <!-- BOUTONS -->
+    <section id="buttons" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Boutons</h2>
+      <p class="doc-section-intro">Trois variantes : primaire, secondaire, fantôme.</p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+          <button class="adv-btn adv-btn-primary">Bouton primaire</button>
+          <button class="adv-btn adv-btn-secondary">Bouton secondaire</button>
+          <button class="adv-btn adv-btn-ghost">Fantôme</button>
+          <button class="adv-btn adv-btn-primary" disabled>Désactivé</button>
+        </div>
+        <pre class="doc-demo-code">&lt;button class="adv-btn adv-btn-primary"&gt;Bouton primaire&lt;/button&gt;
+&lt;button class="adv-btn adv-btn-secondary"&gt;Bouton secondaire&lt;/button&gt;
+&lt;button class="adv-btn adv-btn-ghost"&gt;Fantôme&lt;/button&gt;</pre>
+      </div>
+      <div class="doc-rules">
+        <div class="doc-rule do">
+          <p class="doc-rule-label">À faire</p>
+          <p style="margin:0;font-size:14px;line-height:1.6">Un seul bouton primaire par section. Il guide l'action principale.</p>
+        </div>
+        <div class="doc-rule dont">
+          <p class="doc-rule-label">À éviter</p>
+          <p style="margin:0;font-size:14px;line-height:1.6">Plusieurs primaires côte à côte, qui créent une ambiguïté.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABELS -->
+    <section id="labels" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Labels & badges</h2>
+      <p class="doc-section-intro">
+        Étiquettes en capitales espacées. Le label « Disponible » avec point vert pulsant est signature.
+      </p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview" style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <p style="display:flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;">
+            <span style="display:inline-block;width:9px;height:9px;background:var(--adv-success);border-radius:50%;animation:adv-doc-pulse 2.4s infinite;"></span>
+            Disponible
+          </p>
+          <span style="display:inline-block;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--adv-ink);">En tournée</span>
+          <span style="display:inline-block;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;background:var(--adv-ink);color:var(--adv-paper);">Création 2026</span>
+        </div>
+        <pre class="doc-demo-code">&lt;p class="adv-status"&gt;
+  &lt;span class="adv-dot adv-dot-success"&gt;&lt;/span&gt;
+  Disponible
+&lt;/p&gt;
+&lt;span class="adv-badge"&gt;En tournée&lt;/span&gt;
+&lt;span class="adv-badge adv-badge-solid"&gt;Création 2026&lt;/span&gt;</pre>
+      </div>
+    </section>
+
+    <!-- CARTE SPECTACLE -->
+    <section id="show-card" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Carte spectacle</h2>
+      <p class="doc-section-intro">
+        Bloc utilisé en page d'accueil et index. Image 3:4, titre Oswald, statut en label.
+      </p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview">
+          <a href="#" style="display:block;max-width:360px;text-decoration:none;color:inherit;">
+            <div style="aspect-ratio:3/4;background:#0a0a0a url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=800') center/cover;margin-bottom:16px;"></div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--adv-text-secondary);margin:0 0 8px;">Création · 2026</p>
+            <h3 style="font-family:var(--adv-font-display);font-weight:600;font-size:28px;text-transform:uppercase;letter-spacing:-0.01em;margin:0 0 8px;line-height:1;">The Beatification<br>of Area Boy</h3>
+            <p style="font-size:15px;color:var(--adv-text-secondary);margin:0;">Opéra urbain d'après Wole Soyinka</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRÉDITS -->
+    <section id="credits" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Crédits distribution</h2>
+      <p class="doc-section-intro">
+        Ordre imposé : Traduction → Mise en scène → Scénographie → Lumière → Son → Comédien·ne·s → Musiciens.
+      </p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview" style="max-width:320px;">
+          <div style="margin-bottom:20px;">
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 4px;">Traduction</p>
+            <p style="font-size:16px;margin:0;">Norma Suzanne</p>
+          </div>
+          <div style="margin-bottom:20px;">
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 4px;">Mise en scène</p>
+            <p style="font-size:16px;margin:0;line-height:1.5;">Norma Suzanne<br>Marion Suzanne<br>Isham Conrath</p>
+          </div>
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 4px;">Scénographie</p>
+            <p style="font-size:16px;margin:0;">Marion Suzanne</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATES -->
+    <section id="dates" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Tableau de dates</h2>
+      <p class="doc-section-intro">Liste des représentations : date, lieu, réservation. Format compact.</p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview" style="max-width:600px;">
+          <p style="text-align:center;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 16px;">Les dates</p>
+          <div style="display:grid;grid-template-columns:1fr auto auto;gap:16px 24px;font-size:15px;border-bottom:1px solid var(--adv-ink);padding:16px 0;">
+            <strong>5, 6 & 7 mai 2026</strong>
+            <span style="color:var(--adv-text-secondary)">L'Atelier du plateau (75)</span>
+            <a href="#" style="color:var(--adv-ink);text-decoration:underline;">Réserver</a>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto auto;gap:16px 24px;font-size:15px;border-bottom:1px solid var(--adv-ink);padding:16px 0;">
+            <strong>7 & 8 novembre 2025</strong>
+            <span style="color:var(--adv-text-secondary)">Lilas en Scène (93)</span>
+            <span style="color:var(--adv-text-tertiary)">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section id="marquee" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Bande défilante</h2>
+      <p class="doc-section-intro">
+        Titre en capitales géantes qui défile. Signature visuelle. Une seule par page.
+      </p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview" style="padding:0;overflow:hidden;">
+          <div style="border-top:1px solid var(--adv-ink);border-bottom:1px solid var(--adv-ink);padding:24px 0;overflow:hidden;white-space:nowrap;">
+            <div style="display:inline-block;animation:adv-doc-scroll 30s linear infinite;font-family:var(--adv-font-display);font-weight:600;font-size:64px;letter-spacing:-0.01em;text-transform:uppercase;">
+              <span style="padding-right:60px;">À L'ombre des vivants</span>
+              <span style="padding-right:60px;color:var(--adv-neutral-200);">À L'ombre des vivants</span>
+              <span style="padding-right:60px;">À L'ombre des vivants</span>
+              <span style="padding-right:60px;color:var(--adv-neutral-200);">À L'ombre des vivants</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="doc-section">
+      <p class="doc-section-label">Composants</p>
+      <h2 class="doc-section-title">Carte géographique</h2>
+      <p class="doc-section-intro">
+        OpenStreetMap en niveaux de gris. Pas de Google Maps, pas de tracking tiers. Conforme RGPD.
+      </p>
+      <div class="doc-demo">
+        <div class="doc-demo-preview">
+          <div style="max-width:480px;aspect-ratio:16/9;border:1px solid var(--adv-ink);overflow:hidden;">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=2.4100%2C48.8630%2C2.4240%2C48.8690&layer=mapnik&marker=48.866%2C2.417" style="width:100%;height:100%;border:0;filter:grayscale(100%) contrast(1.1);" title="Carte"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERNS -->
+    <section id="pattern-contact" class="doc-section">
+      <p class="doc-section-label">Patterns</p>
+      <h2 class="doc-section-title">Page contact</h2>
+      <p class="doc-section-intro">
+        Assemblage : label Disponible, deux colonnes (social + adresse), carte. Voir <a href="../07-exemples/page-contact.html">07-exemples/page-contact.html</a>.
+      </p>
+    </section>
+
+    <section id="pattern-show" class="doc-section">
+      <p class="doc-section-label">Patterns</p>
+      <h2 class="doc-section-title">Page spectacle</h2>
+      <p class="doc-section-intro">
+        Hero vidéo + marquee + citation + note d'intention + dates + crédits. Ordre imposé pour la cohérence. Voir <a href="../07-exemples/page-spectacle.html">07-exemples/page-spectacle.html</a>.
+      </p>
+      <table class="doc-scale">
+        <thead><tr><th>Ordre</th><th>Section</th><th>Composant</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Hero média</td><td>Image/vidéo pleine largeur</td></tr>
+          <tr><td>2</td><td>Bande défilante</td><td>Marquee · titre</td></tr>
+          <tr><td>3</td><td>Citation d'accroche</td><td>Quote · Oswald</td></tr>
+          <tr><td>4</td><td>Note d'intention</td><td>Body long · 640 px</td></tr>
+          <tr><td>5</td><td>Dossier artistique</td><td>Bouton secondaire</td></tr>
+          <tr><td>6</td><td>Dates</td><td>Tableau de dates</td></tr>
+          <tr><td>7</td><td>Vidéo teaser</td><td>Embed 16:9</td></tr>
+          <tr><td>8</td><td>Crédits</td><td>Composant Crédits</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- VOICE -->
+    <section id="voice" class="doc-section">
+      <p class="doc-section-label">Contenu</p>
+      <h2 class="doc-section-title">Ton de voix</h2>
+      <p class="doc-section-intro">
+        Voix à la fois intellectuelle et accessible. Elle n'a peur ni des mots savants, ni de l'argot. Elle invite.
+      </p>
+      <div class="doc-rules">
+        <div class="doc-rule do">
+          <p class="doc-rule-label">On dit</p>
+          <p style="margin:0 0 12px;font-size:14px;line-height:1.6">« Nous écrivons pour habiter la langue, pas pour la figer. »</p>
+          <p style="margin:0;font-size:14px;line-height:1.6">« Notre dernière création brise les frontières entre la scène et la rue. »</p>
+        </div>
+        <div class="doc-rule dont">
+          <p class="doc-rule-label">On ne dit pas</p>
+          <p style="margin:0 0 12px;font-size:14px;line-height:1.6">« Une expérience théâtrale révolutionnaire et innovante. »</p>
+          <p style="margin:0;font-size:14px;line-height:1.6">« Un spectacle pour toute la famille qui ravira petits et grands. »</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing" class="doc-section">
+      <p class="doc-section-label">Contenu</p>
+      <h2 class="doc-section-title">Règles éditoriales</h2>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Typographie française</h3>
+        <ul style="line-height:1.8;padding-left:20px;">
+          <li>Guillemets « français » avec espace insécable · jamais de "guillemets droits".</li>
+          <li>Espace insécable avant <strong>;</strong> <strong>:</strong> <strong>?</strong> <strong>!</strong></li>
+          <li>Apostrophe typographique ’ et non droite '.</li>
+          <li>Tirets longs — pour les incises.</li>
+          <li>Points de suspension … en un seul caractère.</li>
+        </ul>
+      </div>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Dates</h3>
+        <ul style="line-height:1.8;padding-left:20px;">
+          <li>Format éditorial : <strong>5, 6 & 7 mai 2026</strong>.</li>
+          <li>Jamais de format américain (05/07/26) ni européen numérique.</li>
+        </ul>
+      </div>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Capitalisation</h3>
+        <ul style="line-height:1.8;padding-left:20px;">
+          <li>Titres d'œuvres : première lettre en majuscule, reste en minuscules.</li>
+          <li>Titres de page : capitales via CSS, jamais en dur dans le contenu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- A11Y -->
+    <section id="a11y" class="doc-section">
+      <p class="doc-section-label">Accessibilité</p>
+      <h2 class="doc-section-title">Principes</h2>
+      <p class="doc-section-intro">
+        Cible : <strong>WCAG 2.2 niveau AA</strong>. Le théâtre populaire suppose l'accessibilité.
+      </p>
+      <ul style="line-height:2;padding-left:20px;">
+        <li>Contraste minimum <strong>4,5:1</strong> pour texte courant, <strong>3:1</strong> pour gros textes (≥ 24 px).</li>
+        <li>Zones cliquables minimum <strong>44 × 44 px</strong>.</li>
+        <li>État <code>:focus-visible</code> distinct de <code>:hover</code>.</li>
+        <li>Ordre de tabulation logique, <code>tabindex</code> jamais positif.</li>
+        <li>Images décoratives : <code>alt=""</code>. Informatives : <code>alt</code> descriptif.</li>
+        <li>Liens externes : <code>rel="noopener"</code> + indicateur visuel.</li>
+        <li>Formulaires : <code>&lt;label&gt;</code> explicite par champ.</li>
+        <li>Animations : respect strict de <code>prefers-reduced-motion</code>.</li>
+        <li>Vidéos : sous-titres obligatoires, audio-description recommandée.</li>
+      </ul>
+    </section>
+
+    <!-- GOVERNANCE -->
+    <section id="governance" class="doc-section">
+      <p class="doc-section-label">Gouvernance</p>
+      <h2 class="doc-section-title">Maintenir le système</h2>
+      <p class="doc-section-intro">
+        Un design system qui ne vit pas meurt. Voici le protocole pour évoluer.
+      </p>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Responsables</h3>
+        <ul style="line-height:1.8;padding-left:20px;">
+          <li><strong>Design Lead</strong> · arbitre final.</li>
+          <li><strong>Dev référent</strong> · cohérence code ↔ tokens.</li>
+          <li><strong>Utilisateurs</strong> · toute l'équipe peut proposer.</li>
+        </ul>
+      </div>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">Processus d'évolution</h3>
+        <ol style="line-height:1.8;padding-left:20px;">
+          <li>Proposition · besoin, exemple, maquette.</li>
+          <li>Revue · Design Lead valide.</li>
+          <li>Implémentation · tokens, composants, doc.</li>
+          <li>Versioning · patch / minor / major.</li>
+          <li>Annonce · changelog diffusé.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section id="changelog" class="doc-section">
+      <p class="doc-section-label">Gouvernance</p>
+      <h2 class="doc-section-title">Changelog</h2>
+      <div class="doc-subsection">
+        <h3 class="doc-subsection-title">v1.0 · 23 avril 2026</h3>
+        <p class="doc-subsection-desc">Version initiale. Fondations, composants, patterns site + templates papier et réseaux sociaux.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

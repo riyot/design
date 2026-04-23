@@ -1,0 +1,281 @@
+/* ============================================================
+   À L'OMBRE DES VIVANTS — DESIGN TOKENS
+   Version 1.0 · 23 avril 2026
+
+   Source de vérité pour toutes les valeurs visuelles.
+   Import : <link rel="stylesheet" href="adv-tokens.css">
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+
+  /* ========== COULEURS ========== */
+
+  --adv-ink: #0a0a0a;
+  --adv-paper: #ffffff;
+
+  --adv-neutral-50:  #fafafa;
+  --adv-neutral-100: #f2f2f2;
+  --adv-neutral-200: #e5e5e5;
+  --adv-neutral-300: #d4d4d4;
+  --adv-neutral-400: #a3a3a3;
+  --adv-neutral-500: #737373;
+  --adv-neutral-600: #525252;
+  --adv-neutral-700: #404040;
+  --adv-neutral-800: #262626;
+  --adv-neutral-900: #171717;
+  --adv-neutral-950: #0a0a0a;
+
+  --adv-success: #22c55e;
+  --adv-warning: #f59e0b;
+  --adv-error:   #ef4444;
+  --adv-info:    #3b82f6;
+
+  /* Tokens sémantiques */
+  --adv-surface-base:      var(--adv-paper);
+  --adv-surface-raised:    var(--adv-neutral-50);
+  --adv-surface-overlay:   var(--adv-neutral-100);
+  --adv-surface-inverse:   var(--adv-ink);
+
+  --adv-border-strong:     var(--adv-ink);
+  --adv-border-default:    var(--adv-neutral-200);
+  --adv-border-subtle:     var(--adv-neutral-100);
+
+  --adv-text-primary:      var(--adv-ink);
+  --adv-text-secondary:    var(--adv-neutral-600);
+  --adv-text-tertiary:     var(--adv-neutral-400);
+  --adv-text-inverse:      var(--adv-paper);
+
+
+  /* ========== TYPOGRAPHIE ========== */
+
+  --adv-font-display: 'Oswald', 'Impact', sans-serif;
+  --adv-font-body:    'Cabin', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --adv-font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  --adv-font-size-xs:   12px;
+  --adv-font-size-sm:   14px;
+  --adv-font-size-base: 16px;
+  --adv-font-size-md:   18px;
+  --adv-font-size-lg:   22px;
+  --adv-font-size-xl:   32px;
+  --adv-font-size-2xl:  48px;
+  --adv-font-size-3xl:  72px;
+  --adv-font-size-4xl:  112px;
+  --adv-font-size-5xl:  160px;
+
+  --adv-font-weight-regular:  400;
+  --adv-font-weight-medium:   500;
+  --adv-font-weight-semibold: 600;
+  --adv-font-weight-bold:     700;
+
+  --adv-line-height-tight:   1.0;
+  --adv-line-height-snug:    1.2;
+  --adv-line-height-normal:  1.5;
+  --adv-line-height-relaxed: 1.65;
+
+  --adv-tracking-tight:   -0.03em;
+  --adv-tracking-normal:  0em;
+  --adv-tracking-wide:    0.12em;
+  --adv-tracking-wider:   0.18em;
+
+
+  /* ========== ESPACEMENTS (base 4 px) ========== */
+
+  --adv-space-0:   0;
+  --adv-space-1:   4px;
+  --adv-space-2:   8px;
+  --adv-space-3:   12px;
+  --adv-space-4:   16px;
+  --adv-space-5:   20px;
+  --adv-space-6:   24px;
+  --adv-space-8:   32px;
+  --adv-space-10:  40px;
+  --adv-space-12:  48px;
+  --adv-space-16:  64px;
+  --adv-space-20:  80px;
+  --adv-space-24:  96px;
+  --adv-space-32:  128px;
+  --adv-space-40:  160px;
+  --adv-space-48:  192px;
+
+
+  /* ========== LAYOUT ========== */
+
+  --adv-container-sm: 640px;
+  --adv-container-md: 900px;
+  --adv-container-lg: 1200px;
+  --adv-container-xl: 1440px;
+
+  --adv-bp-mobile:  480px;
+  --adv-bp-tablet:  768px;
+  --adv-bp-desktop: 1024px;
+  --adv-bp-large:   1440px;
+
+
+  /* ========== BORDURES & RAYONS ========== */
+
+  --adv-border-width-hairline: 1px;
+  --adv-border-width-thin:     2px;
+  --adv-border-width-medium:   3px;
+  --adv-border-width-thick:    6px;
+
+  --adv-radius-none: 0;
+  --adv-radius-sm:   2px;
+  --adv-radius-md:   4px;
+  --adv-radius-lg:   8px;
+  --adv-radius-xl:   16px;
+  --adv-radius-full: 9999px;
+
+
+  /* ========== OMBRES ========== */
+
+  --adv-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --adv-shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+  --adv-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+
+  /* ========== MOUVEMENT ========== */
+
+  --adv-duration-instant: 100ms;
+  --adv-duration-fast:    200ms;
+  --adv-duration-base:    300ms;
+  --adv-duration-slow:    500ms;
+  --adv-duration-slower:  800ms;
+
+  --adv-ease-out-soft:   cubic-bezier(0.33, 0, 0.15, 1);
+  --adv-ease-out-emphat: cubic-bezier(0.4, 0, 0.2, 1);
+  --adv-ease-in-out:     cubic-bezier(0.4, 0, 0.6, 1);
+
+
+  /* ========== Z-INDEX ========== */
+
+  --adv-z-base:    0;
+  --adv-z-raised:  10;
+  --adv-z-sticky:  100;
+  --adv-z-overlay: 500;
+  --adv-z-modal:   1000;
+  --adv-z-toast:   10000;
+}
+
+
+/* ========== CLASSES TYPOGRAPHIQUES SÉMANTIQUES ========== */
+
+.adv-display-hero {
+  font-family: var(--adv-font-display);
+  font-weight: var(--adv-font-weight-bold);
+  font-size: clamp(80px, 14vw, var(--adv-font-size-5xl));
+  line-height: var(--adv-line-height-tight);
+  letter-spacing: var(--adv-tracking-tight);
+  text-transform: uppercase;
+  color: var(--adv-text-primary);
+}
+
+.adv-display-xl {
+  font-family: var(--adv-font-display);
+  font-weight: var(--adv-font-weight-semibold);
+  font-size: clamp(60px, 10vw, var(--adv-font-size-4xl));
+  line-height: var(--adv-line-height-tight);
+  letter-spacing: var(--adv-tracking-tight);
+  text-transform: uppercase;
+}
+
+.adv-h1 {
+  font-family: var(--adv-font-display);
+  font-weight: var(--adv-font-weight-semibold);
+  font-size: clamp(40px, 7vw, var(--adv-font-size-3xl));
+  line-height: var(--adv-line-height-tight);
+  letter-spacing: var(--adv-tracking-tight);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.adv-h2 {
+  font-family: var(--adv-font-display);
+  font-weight: var(--adv-font-weight-medium);
+  font-size: clamp(32px, 5vw, var(--adv-font-size-2xl));
+  line-height: var(--adv-line-height-snug);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.adv-h3 {
+  font-family: var(--adv-font-display);
+  font-weight: var(--adv-font-weight-medium);
+  font-size: var(--adv-font-size-xl);
+  line-height: var(--adv-line-height-snug);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.adv-lede {
+  font-family: var(--adv-font-body);
+  font-size: var(--adv-font-size-lg);
+  line-height: var(--adv-line-height-snug);
+  margin: 0;
+}
+
+.adv-body {
+  font-family: var(--adv-font-body);
+  font-size: var(--adv-font-size-base);
+  line-height: var(--adv-line-height-normal);
+  color: var(--adv-text-primary);
+  margin: 0;
+}
+
+.adv-body-long {
+  font-family: var(--adv-font-body);
+  font-size: var(--adv-font-size-md);
+  line-height: var(--adv-line-height-relaxed);
+  max-width: var(--adv-container-sm);
+  margin: 0;
+}
+
+.adv-body-small {
+  font-family: var(--adv-font-body);
+  font-size: var(--adv-font-size-sm);
+  line-height: var(--adv-line-height-normal);
+  color: var(--adv-text-secondary);
+  margin: 0;
+}
+
+.adv-caption {
+  font-family: var(--adv-font-body);
+  font-size: var(--adv-font-size-xs);
+  line-height: var(--adv-line-height-normal);
+  color: var(--adv-text-tertiary);
+  margin: 0;
+}
+
+.adv-label {
+  font-family: var(--adv-font-body);
+  font-weight: var(--adv-font-weight-semibold);
+  font-size: var(--adv-font-size-xs);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: var(--adv-tracking-wide);
+  margin: 0;
+}
+
+.adv-label-strong {
+  font-family: var(--adv-font-body);
+  font-weight: var(--adv-font-weight-semibold);
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: var(--adv-tracking-wider);
+  margin: 0;
+}
+
+
+/* ========== RESPECT prefers-reduced-motion ========== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

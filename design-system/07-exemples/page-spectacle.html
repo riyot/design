@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Beatification of Area Boy · À l'ombre des vivants</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  body { margin: 0; background: var(--adv-paper); color: var(--adv-ink); font-family: var(--adv-font-body); }
+
+  /* Hero image */
+  .adv-hero {
+    height: 60vh; min-height: 400px;
+    background: #111 url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1800&q=80') center/cover;
+    position: relative;
+  }
+  .adv-hero-controls {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--adv-space-8); pointer-events: none;
+  }
+  .adv-hero-arrow {
+    pointer-events: auto; color: var(--adv-paper); background: transparent; border: 0;
+    font-size: 32px; cursor: pointer; opacity: 0.7; transition: opacity 0.2s;
+  }
+  .adv-hero-arrow:hover { opacity: 1; }
+
+  /* Marquee */
+  .adv-marquee {
+    border-top: 1px solid var(--adv-ink);
+    border-bottom: 1px solid var(--adv-ink);
+    padding: var(--adv-space-6) 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .adv-marquee-track {
+    display: inline-block;
+    animation: adv-scroll 30s linear infinite;
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-semibold);
+    font-size: clamp(40px, 6vw, 72px);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .adv-marquee-track span { padding-right: 60px; }
+  .adv-marquee-track span:nth-child(even) { color: var(--adv-neutral-200); }
+  @keyframes adv-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Conteneur contenu */
+  .adv-content {
+    max-width: var(--adv-container-lg);
+    margin: 0 auto;
+    padding: var(--adv-space-16) var(--adv-space-6);
+  }
+
+  /* Citation */
+  .adv-quote {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-medium);
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    margin: 0 0 var(--adv-space-16);
+  }
+  .adv-quote-author {
+    display: block;
+    margin-top: var(--adv-space-4);
+    font-size: 14px;
+    letter-spacing: var(--adv-tracking-wide);
+    font-family: var(--adv-font-body);
+    font-weight: var(--adv-font-weight-semibold);
+    text-transform: uppercase;
+    color: var(--adv-text-secondary);
+  }
+
+  /* Note d'intention */
+  .adv-note {
+    font-size: var(--adv-font-size-md);
+    line-height: var(--adv-line-height-relaxed);
+    max-width: var(--adv-container-sm);
+    margin: 0 0 var(--adv-space-16);
+  }
+  .adv-note p { margin: 0 0 var(--adv-space-4); }
+
+  /* Bouton dossier */
+  .adv-btn {
+    display: inline-flex; align-items: center; gap: var(--adv-space-3);
+    font-family: var(--adv-font-body);
+    font-size: var(--adv-font-size-md);
+    font-weight: var(--adv-font-weight-semibold);
+    padding: 14px 24px;
+    border: 1px solid var(--adv-ink);
+    background: transparent;
+    color: var(--adv-ink);
+    text-decoration: none;
+    transition: background var(--adv-duration-fast), color var(--adv-duration-fast);
+    margin-bottom: var(--adv-space-16);
+  }
+  .adv-btn:hover { background: var(--adv-ink); color: var(--adv-paper); }
+
+  /* Dates */
+  .adv-dates-title {
+    text-align: center;
+    font-size: 13px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin: 0 0 var(--adv-space-6);
+  }
+  .adv-date-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--adv-space-4) var(--adv-space-8);
+    padding: var(--adv-space-4) 0;
+    border-bottom: 1px solid var(--adv-neutral-200);
+    font-size: var(--adv-font-size-base);
+  }
+  .adv-date-row strong { font-weight: var(--adv-font-weight-semibold); }
+  .adv-date-row a { color: var(--adv-ink); text-decoration: underline; }
+
+  /* Grille bas : vidéo + crédits */
+  .adv-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--adv-space-16);
+    margin-top: var(--adv-space-16);
+  }
+  .adv-video {
+    aspect-ratio: 16/9;
+    background: var(--adv-neutral-900);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--adv-paper);
+  }
+
+  /* Crédits */
+  .adv-credit-block { margin-bottom: var(--adv-space-5); }
+  .adv-credit-label {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin: 0 0 var(--adv-space-1);
+  }
+  .adv-credit-names {
+    font-size: var(--adv-font-size-base);
+    line-height: var(--adv-line-height-normal);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .adv-dates-grid {
+      max-width: 600px; margin: 0 auto var(--adv-space-16);
+    }
+    .adv-bottom {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="adv-hero">
+  <div class="adv-hero-controls">
+    <button class="adv-hero-arrow">‹</button>
+    <button class="adv-hero-arrow">›</button>
+  </div>
+</div>
+
+<div class="adv-marquee">
+  <div class="adv-marquee-track">
+    <span>The Beatification</span><span>The Beatification</span>
+    <span>The Beatification</span><span>The Beatification</span>
+    <span>The Beatification</span><span>The Beatification</span>
+  </div>
+</div>
+
+<div class="adv-content">
+
+  <blockquote class="adv-quote">
+    « Une humanité, c'est le monde en entier, toutes les cultures ont besoin les unes des autres pour ne pas s'essouffler. »
+    <cite class="adv-quote-author">Philippe Descola</cite>
+  </blockquote>
+
+  <div class="adv-note">
+    <p>Ce projet porte la <strong>première traduction et mise en scène en français</strong> de l'œuvre de Wole Soyinka, Prix Nobel de littérature : <em>The Beatification of Area Boy</em>. Pensé comme un <strong>opéra urbain</strong>, ce spectacle brise les frontières entre la scène et l'espace public pour faire résonner la vitalité des rues de Lagos avec celle des quartiers populaires français.</p>
+    <p>La question de la traduction de cette langue originale complexe — un entrelacs d'anglais, de pidgin nigérian et de Yoruba — a ouvert de longues tribulations philosophiques. L'ambition est de sortir d'une langue théâtrale figée pour embrasser une oralité contemporaine et percutante.</p>
+  </div>
+
+  <a href="#" class="adv-btn">Dossier artistique <span aria-hidden="true">↗</span></a>
+
+  <div class="adv-dates-grid">
+    <p class="adv-dates-title">Les dates</p>
+    <div class="adv-date-row">
+      <strong>5, 6 & 7 mai 2026</strong>
+      <span>L'Atelier du plateau (75)</span>
+      <a href="#">Réserver</a>
+    </div>
+    <div class="adv-date-row">
+      <strong>7 & 8 novembre 2025</strong>
+      <span>Lilas en Scène (93)</span>
+      <span>—</span>
+    </div>
+  </div>
+
+  <div class="adv-bottom">
+    <div class="adv-video">
+      <span>▶ Vidéo teaser</span>
+    </div>
+    <div>
+      <div class="adv-credit-block">
+        <p class="adv-credit-label">Traduction</p>
+        <p class="adv-credit-names">Norma Suzanne</p>
+      </div>
+      <div class="adv-credit-block">
+        <p class="adv-credit-label">Mise en scène</p>
+        <p class="adv-credit-names">Norma Suzanne<br>Marion Suzanne<br>Isham Conrath</p>
+      </div>
+      <div class="adv-credit-block">
+        <p class="adv-credit-label">Scénographie</p>
+        <p class="adv-credit-names">Marion Suzanne</p>
+      </div>
+      <div class="adv-credit-block">
+        <p class="adv-credit-label">Comédien·ne·s</p>
+        <p class="adv-credit-names">Antoine Cailloux<br>Isham Conrath<br>Mandiaba Doumbia<br>Chloé Lecerf<br>Bless Lukombo<br>Marina Mouniapin<br>Meledeen Yacoubi</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

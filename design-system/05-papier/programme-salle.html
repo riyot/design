@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Programme de salle · Template</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  @page { size: A5; margin: 10mm; }
+  body { margin: 0; background: var(--adv-neutral-100); font-family: var(--adv-font-body); color: var(--adv-ink); }
+
+  .prog {
+    width: 148mm; min-height: 210mm;
+    margin: 10mm auto;
+    padding: 12mm;
+    background: var(--adv-paper);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    page-break-after: always;
+  }
+  @media print {
+    body { background: var(--adv-paper); }
+    .prog { margin: 0; box-shadow: none; padding: 0; }
+  }
+
+  .prog-brand {
+    font-size: 9pt;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 10mm;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid var(--adv-ink);
+  }
+
+  .prog-title {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-semibold);
+    font-size: 32pt;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0 0 3mm;
+    text-align: center;
+  }
+  .prog-subtitle {
+    text-align: center;
+    font-size: 10pt;
+    font-style: italic;
+    margin: 0 0 8mm;
+    color: var(--adv-text-secondary);
+  }
+
+  .prog-quote {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-medium);
+    font-size: 14pt;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 6mm 8mm;
+    margin: 0 0 10mm;
+    border-top: 1px solid var(--adv-ink);
+    border-bottom: 1px solid var(--adv-ink);
+  }
+
+  .prog-body {
+    font-size: 9.5pt;
+    line-height: 1.5;
+    margin-bottom: 8mm;
+  }
+  .prog-body p { margin: 0 0 3mm; }
+
+  .prog-credits {
+    font-size: 8.5pt;
+    line-height: 1.5;
+    margin-top: auto;
+  }
+  .prog-credit-row {
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    padding: 1.5mm 0;
+    border-bottom: 1px solid var(--adv-neutral-200);
+  }
+  .prog-credit-row:last-child { border: 0; }
+  .prog-credit-label {
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wide);
+    text-transform: uppercase;
+    font-size: 8pt;
+  }
+
+  .prog-footer {
+    margin-top: 8mm;
+    padding-top: 4mm;
+    border-top: 1px solid var(--adv-ink);
+    text-align: center;
+    font-size: 8pt;
+    color: var(--adv-text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="prog">
+  <p class="prog-brand">À l'ombre des vivants · Création 2026</p>
+
+  <h1 class="prog-title">The Beatification<br>of Area Boy</h1>
+  <p class="prog-subtitle">Opéra urbain d'après Wole Soyinka</p>
+
+  <blockquote class="prog-quote">
+    « Une humanité, c'est le monde en entier, toutes les cultures ont besoin les unes des autres pour ne pas s'essouffler. »
+  </blockquote>
+
+  <div class="prog-body">
+    <p>Première traduction et mise en scène en français de l'œuvre de Wole Soyinka. Un opéra urbain qui brise les frontières entre la scène et l'espace public pour faire résonner la vitalité des rues de Lagos avec celle des quartiers populaires français.</p>
+    <p>Durée : 1h50 sans entracte</p>
+  </div>
+
+  <div class="prog-credits">
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Traduction</span>
+      <span>Norma Suzanne</span>
+    </div>
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Mise en scène</span>
+      <span>Norma Suzanne, Marion Suzanne, Isham Conrath</span>
+    </div>
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Scénographie</span>
+      <span>Marion Suzanne</span>
+    </div>
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Lumière</span>
+      <span>Antoine Dubois</span>
+    </div>
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Son</span>
+      <span>Esteban Serna-Fluttaz</span>
+    </div>
+    <div class="prog-credit-row">
+      <span class="prog-credit-label">Avec</span>
+      <span>Antoine Cailloux, Isham Conrath, Mandiaba Doumbia, Chloé Lecerf, Bless Lukombo, Marina Mouniapin, Meledeen Yacoubi</span>
+    </div>
+  </div>
+
+  <div class="prog-footer">
+    cieaodv@gmail.com · @a_lombre_des_vivants
+  </div>
+</div>
+
+</body>
+</html>

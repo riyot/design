@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact · À l'ombre des vivants</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  body { margin: 0; background: var(--adv-paper); }
+  .adv-page {
+    color: var(--adv-text-primary);
+    max-width: var(--adv-container-md);
+    margin: var(--adv-space-16) auto;
+    padding: 0 var(--adv-space-6);
+    font-family: var(--adv-font-body);
+  }
+  .adv-page-label {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--adv-space-3);
+    font-size: 13px; font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin: 0 0 var(--adv-space-6);
+  }
+  .adv-dot {
+    width: 9px; height: 9px;
+    background: var(--adv-success);
+    border-radius: var(--adv-radius-full);
+    animation: adv-pulse 2.4s var(--adv-ease-out-emphat) infinite;
+  }
+  @keyframes adv-pulse {
+    0%   { box-shadow: 0 0 0 0px rgba(34,197,94,0.6); }
+    70%  { box-shadow: 0 0 0 20px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 20px rgba(34,197,94,0); }
+  }
+  .adv-divider {
+    border: 0;
+    border-top: var(--adv-border-width-hairline) solid var(--adv-ink);
+    margin: 0 0 var(--adv-space-10);
+  }
+  .adv-grid {
+    display: grid; grid-template-columns: 1fr; gap: var(--adv-space-10);
+  }
+  .adv-col-title {
+    font-size: 13px; font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin: 0 0 var(--adv-space-5);
+  }
+  .adv-socials { display: flex; gap: var(--adv-space-5); }
+  .adv-social-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px;
+    border: var(--adv-border-width-hairline) solid var(--adv-ink);
+    background: transparent; color: var(--adv-ink);
+    border-radius: var(--adv-radius-md);
+    cursor: pointer; text-decoration: none;
+    transition: background var(--adv-duration-fast), color var(--adv-duration-fast);
+  }
+  .adv-social-btn:hover { background: var(--adv-ink); color: var(--adv-paper); }
+  .adv-social-btn svg { width: 26px; height: 26px; }
+  .adv-addr-text {
+    font-family: inherit; font-size: var(--adv-font-size-md);
+    line-height: var(--adv-line-height-relaxed);
+    color: var(--adv-ink); background: none; border: 0;
+    padding: 0; cursor: pointer;
+  }
+  .adv-map {
+    display: block; width: 100%; aspect-ratio: 16/9;
+    border: var(--adv-border-width-hairline) solid var(--adv-ink);
+    overflow: hidden; margin-top: var(--adv-space-4);
+  }
+  .adv-map iframe {
+    width: 100%; height: 100%; border: 0;
+    filter: grayscale(100%) contrast(1.1);
+  }
+  .adv-toast {
+    position: fixed; top: 110px; right: var(--adv-space-6);
+    background: var(--adv-ink); color: var(--adv-paper);
+    font-size: 13px; font-weight: var(--adv-font-weight-medium);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 20px;
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity .25s, transform .25s;
+    pointer-events: none; z-index: var(--adv-z-toast);
+  }
+  .adv-toast.is-visible { opacity: 1; transform: translateY(0); }
+  @media (min-width: 720px) {
+    .adv-grid { grid-template-columns: 1fr 1.4fr; gap: var(--adv-space-16); }
+  }
+</style>
+</head>
+<body>
+
+<section class="adv-page">
+  <p class="adv-page-label">
+    <span class="adv-dot" aria-hidden="true"></span>
+    Disponible
+  </p>
+  <hr class="adv-divider">
+  <div class="adv-grid">
+    <div>
+      <p class="adv-col-title">Contact</p>
+      <div class="adv-socials">
+        <button type="button" class="adv-social-btn" id="advMailBtn" aria-label="Copier l'email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="5" width="18" height="14" rx="1"/>
+            <path d="M3.5 6L12 13L20.5 6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="adv-social-btn" href="https://www.instagram.com/a_lombre_des_vivants/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="4.5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="adv-col-title">Nous trouver</p>
+      <button type="button" class="adv-addr-text" id="advAddrCopy">
+        105 rue Jules Ferry<br>93170 Bagnolet
+      </button>
+      <a class="adv-map" href="https://www.openstreetmap.org/?mlat=48.866&mlon=2.417#map=17/48.866/2.417" target="_blank" rel="noopener">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=2.4100%2C48.8630%2C2.4240%2C48.8690&layer=mapnik&marker=48.866%2C2.417" loading="lazy" tabindex="-1" title="Carte"></iframe>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="adv-toast" id="advToast" role="status" aria-live="polite">Copié</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('advToast'), t=null;
+  function show(msg){ toast.textContent=msg; toast.classList.add('is-visible');
+    clearTimeout(t); t=setTimeout(function(){toast.classList.remove('is-visible');},2000); }
+  function copy(text, msg){
+    if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){show(msg);});
+    else { var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);show(msg); }
+  }
+  document.getElementById('advMailBtn').addEventListener('click',function(){copy('cieaodv@gmail.com','Email copié');});
+  document.getElementById('advAddrCopy').addEventListener('click',function(){copy('105 rue Jules Ferry, 93170 Bagnolet','Adresse copiée');});
+})();
+</script>
+
+</body>
+</html>

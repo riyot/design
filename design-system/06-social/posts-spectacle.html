@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Post Instagram · Spectacle</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  body {
+    margin: 0;
+    background: var(--adv-neutral-100);
+    font-family: var(--adv-font-body);
+    padding: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 40px;
+  }
+
+  .notice {
+    max-width: 600px; text-align: center;
+    font-size: 14px; color: var(--adv-text-secondary);
+  }
+
+  /* Format carré Instagram feed */
+  .ig-square {
+    width: 540px; height: 540px;  /* 1080×1080 à 50% pour affichage */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  /* Variante 1 : titre typographique plein écran */
+  .ig-type {
+    background: var(--adv-paper);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ig-type-label {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .ig-type-title {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-semibold);
+    font-size: 84px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+  }
+  .ig-type-subtitle {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--adv-text-secondary);
+    margin: 0;
+  }
+  .ig-type-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+  }
+
+  /* Variante 2 : photo + bande de titre */
+  .ig-photo {
+    background: #111 url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1200') center/cover;
+  }
+  .ig-photo-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--adv-paper);
+    padding: 24px 32px;
+  }
+  .ig-photo-title {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-semibold);
+    font-size: 42px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .ig-photo-label {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    color: var(--adv-text-secondary);
+    margin: 0;
+  }
+
+  /* Variante 3 : citation */
+  .ig-quote {
+    background: var(--adv-ink);
+    color: var(--adv-paper);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ig-quote-mark {
+    font-family: var(--adv-font-display);
+    font-size: 120px;
+    line-height: 0.6;
+    opacity: 0.5;
+  }
+  .ig-quote-text {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-medium);
+    font-size: 32px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .ig-quote-author {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin-top: 16px;
+    color: var(--adv-neutral-400);
+  }
+  .ig-quote-footer {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    color: var(--adv-neutral-400);
+  }
+</style>
+</head>
+<body>
+
+<p class="notice">
+  Templates Instagram · 1080 × 1080 px affichés à 50 %. Pour export : faire une capture d'écran, ou copier le HTML dans un outil d'export (Puppeteer, html-to-image).
+</p>
+
+<!-- Variante 1 : annonce typo -->
+<div class="ig-square ig-type">
+  <p class="ig-type-label">● En création</p>
+  <div>
+    <h1 class="ig-type-title">The<br>Beatification<br>of Area Boy</h1>
+    <p class="ig-type-subtitle">Opéra urbain d'après Wole Soyinka</p>
+  </div>
+  <div class="ig-type-footer">
+    <span>À l'ombre des vivants</span>
+    <span>2026</span>
+  </div>
+</div>
+
+<!-- Variante 2 : photo + titre -->
+<div class="ig-square ig-photo">
+  <div class="ig-photo-overlay">
+    <h1 class="ig-photo-title">The Beatification</h1>
+    <p class="ig-photo-label">Création · L'Atelier du plateau · 5-7 mai</p>
+  </div>
+</div>
+
+<!-- Variante 3 : citation -->
+<div class="ig-square ig-quote">
+  <div class="ig-quote-mark">«</div>
+  <div>
+    <p class="ig-quote-text">Une humanité, c'est le monde en entier, toutes les cultures ont besoin les unes des autres pour ne pas s'essouffler.</p>
+    <p class="ig-quote-author">Philippe Descola</p>
+  </div>
+  <p class="ig-quote-footer">@a_lombre_des_vivants</p>
+</div>
+
+</body>
+</html>

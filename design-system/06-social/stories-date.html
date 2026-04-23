@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Stories Instagram · Dates</title>
+<link rel="stylesheet" href="../02-tokens/adv-tokens.css">
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: var(--adv-neutral-100);
+    font-family: var(--adv-font-body);
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+  }
+
+  /* Format story Instagram 9:16 · 1080 × 1920 px affiché à 40 % */
+  .story {
+    width: 432px; height: 768px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+
+  /* Variante 1 : annonce date */
+  .story-date {
+    background: var(--adv-paper);
+    padding: 80px 40px 60px;
+    display: flex;
+    flex-direction: column;
+  }
+  .story-date-label {
+    font-size: 11px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--adv-ink);
+  }
+  .story-date-big {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-bold);
+    font-size: 120px;
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    text-align: center;
+    margin: 0 0 16px;
+  }
+  .story-date-small {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-medium);
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin: 0 0 40px;
+  }
+  .story-date-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--adv-ink);
+    margin: 0 auto 32px;
+  }
+  .story-date-show {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-semibold);
+    font-size: 32px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin: 0 0 12px;
+  }
+  .story-date-venue {
+    text-align: center;
+    font-size: 14px;
+    color: var(--adv-text-secondary);
+    margin: 0;
+  }
+  .story-date-footer {
+    margin-top: auto;
+    font-size: 10px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--adv-text-tertiary);
+  }
+
+  /* Variante 2 : photo immersive */
+  .story-photo {
+    background: #111 url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1200') center/cover;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 40px;
+  }
+  .story-photo-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.85));
+  }
+  .story-photo-content { position: relative; z-index: 1; }
+  .story-photo-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--adv-paper);
+    color: var(--adv-ink);
+    font-size: 10px;
+    font-weight: var(--adv-font-weight-semibold);
+    letter-spacing: var(--adv-tracking-wider);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .story-photo-title {
+    font-family: var(--adv-font-display);
+    font-weight: var(--adv-font-weight-bold);
+    font-size: 52px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    color: var(--adv-paper);
+    margin: 0 0 12px;
+  }
+  .story-photo-meta {
+    color: var(--adv-paper);
+    font-size: 16px;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Story 1 : annonce date typographique -->
+<div class="story story-date">
+  <p class="story-date-label">Prochainement</p>
+  <h1 class="story-date-big">05<br>MAI</h1>
+  <p class="story-date-small">2026 · 20 H</p>
+  <div class="story-date-divider"></div>
+  <h2 class="story-date-show">The Beatification<br>of Area Boy</h2>
+  <p class="story-date-venue">L'Atelier du plateau · Paris 19</p>
+  <p class="story-date-footer">Réservation · lien en bio</p>
+</div>
+
+<!-- Story 2 : photo immersive -->
+<div class="story story-photo">
+  <div class="story-photo-gradient"></div>
+  <div class="story-photo-content">
+    <span class="story-photo-label">● Création 2026</span>
+    <h1 class="story-photo-title">The<br>Beatification</h1>
+    <p class="story-photo-meta">5, 6 & 7 mai · Paris</p>
+  </div>
+</div>
+
+</body>
+</html>
