@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil · À l'ombre des vivants</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #0a0a0a; font-family: 'Cabin', sans-serif; -webkit-font-smoothing: antialiased; }
+  @keyframes advScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes advPulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 14px rgba(34,197,94,0); }
+  }
+  @keyframes advFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  a { color: inherit; }
+  ::selection { background: #0a0a0a; color: #fff; }
+
+  /* Keep header wordmark + nav links on single lines at all widths */
+  body > div#root > div > header > a > span:last-child,
+  body > div#root > div > header > nav > a {
+    white-space: nowrap;
+  }
+
+  /* ============================================================
+     Responsive — tablet (<=1024px) and mobile (<=720px)
+     Uses structural selectors so component JSX doesn't need changes.
+     ============================================================ */
+
+  /* Tablet range — shrink hero title so it doesn't clip, tighten header */
+  @media (max-width: 1100px) {
+    main > section:first-child > div:nth-child(2) > div:first-child,
+    main > section:first-child > div:nth-child(2) > div:last-child {
+      font-size: clamp(60px, 9vw, 120px) !important;
+    }
+    body > div#root > div > header > nav { gap: 22px !important; }
+    body > div#root > div > header > nav > a { font-size: 12px !important; }
+  }
+
+  /* Header — shrink padding/gap, allow wrap */
+  @media (max-width: 720px) {
+    body > div#root > div > header {
+      padding: 14px 20px !important;
+    }
+    body > div#root > div > header > a > span:last-child { font-size: 11px !important; }
+    body > div#root > div > header > a > span:first-child {
+      width: 30px !important; height: 30px !important; font-size: 11px !important;
+    }
+    body > div#root > div > header > nav {
+      gap: 14px !important;
+    }
+    body > div#root > div > header > nav > a {
+      font-size: 11px !important;
+    }
+  }
+  @media (max-width: 520px) {
+    body > div#root > div > header > nav > a:nth-child(1),
+    body > div#root > div > header > nav > a:nth-child(3) {
+      display: none;
+    }
+  }
+
+  /* Hero — at narrow widths, stack the two halves so neither clips */
+  @media (max-width: 720px) {
+    main > section:first-child {
+      aspect-ratio: auto !important;
+      min-height: 520px !important;
+      height: 85vh;
+    }
+    main > section:first-child > div:nth-child(2) {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto !important;
+      padding: 10vw 6vw !important;
+      align-content: space-between !important;
+    }
+    main > section:first-child > div:nth-child(2) > div:first-child {
+      grid-column: 1 !important; grid-row: 1 !important;
+      font-size: clamp(56px, 18vw, 96px) !important;
+    }
+    main > section:first-child > div:nth-child(2) > div:last-child {
+      grid-column: 1 !important; grid-row: 2 !important;
+      font-size: clamp(56px, 18vw, 96px) !important;
+      justify-self: end !important;
+    }
+  }
+
+  /* Shows overlay — generous padding/typescale on small */
+  @media (max-width: 900px) {
+    #spectacles > div:last-child {
+      padding: 14vh 6vw 10vh !important;
+      max-width: 100% !important;
+    }
+    #spectacles ul {
+      font-size: clamp(22px, 6vw, 34px) !important;
+      white-space: normal !important;
+    }
+  }
+  @media (max-width: 520px) {
+    #spectacles {
+      height: auto !important;
+      min-height: 620px !important;
+      padding-bottom: 40px;
+    }
+  }
+
+  /* Compagnie block — 2 cols -> 1 col */
+  @media (max-width: 900px) {
+    #la-compagnie {
+      grid-template-columns: 1fr !important;
+      gap: 48px !important;
+      padding: 96px 24px 72px !important;
+    }
+    #la-compagnie > div:last-child { align-self: start !important; }
+  }
+
+  /* Dates block — rows collapse to stack */
+  @media (max-width: 720px) {
+    #dates {
+      padding: 72px 24px !important;
+    }
+    #dates > div > div:first-child {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      margin-bottom: 32px !important;
+    }
+    #dates > div > div:first-child > h2 {
+      font-size: clamp(26px, 7vw, 40px) !important;
+      white-space: normal !important;
+    }
+    #dates > div > div:last-child > div {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+      padding: 20px 0 !important;
+    }
+    #dates > div > div:last-child > div > span:last-child,
+    #dates > div > div:last-child > div > a {
+      font-size: 13px !important;
+    }
+  }
+
+  /* Footer — 4 cols -> 2 cols -> 1 col */
+  @media (max-width: 900px) {
+    #contact > div:first-child {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 32px !important;
+    }
+    #contact > div:first-child > div:first-child {
+      grid-column: 1 / -1 !important;
+    }
+  }
+  @media (max-width: 520px) {
+    #contact {
+      padding: 56px 24px 32px !important;
+    }
+    #contact > div:first-child {
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+    #contact > div:last-child {
+      flex-direction: column !important;
+      gap: 8px !important;
+      align-items: flex-start !important;
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components/Hero.jsx"></script>
+<script type="text/babel" src="components/Sections.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "heroImage": "liberty",
+  "showsImage": "stage",
+  "marqueeSpeed": 30,
+  "activeShow": 2,
+  "darkHero": false
+}/*EDITMODE-END*/;
+
+// Curated image presets — Unsplash documentary-style, B&W-friendly
+const IMAGES = {
+  liberty:  "uploads/assets/hero.avif",
+  pier:     "uploads/assets/hero.avif",
+  stage:    "uploads/assets/hero.avif",
+  street:   "uploads/assets/hero.avif",
+  portrait: "uploads/assets/hero.avif",
+};
+
+const SHOW_IMAGES = [
+  "uploads/assets/spectacle-fauves.png",    // Fauves
+  "uploads/assets/spectacle-area-boy.jpg",  // Area Boy
+  "uploads/assets/spectacle-visage.jpeg",   // Sur mon visage
+  "uploads/assets/spectacle-gorille.jpeg",  // Le Gorille
+];
+
+const SHOWS = [
+  { title: 'Fauves', blurb: "Création 2021 — Un huis-clos contemporain sur la jeunesse et la violence ordinaire. Texte et mise en scène Norma Suzanne." },
+  { title: 'The Beatification of Area Boy', blurb: "Création 2026 — Première traduction et mise en scène en français de l'œuvre de Wole Soyinka, Prix Nobel de littérature. Un opéra urbain d'après Lagos." },
+  { title: 'Sur mon visage', blurb: "Création 2023 — Solo théâtral écrit d'après des témoignages collectés à Bagnolet. Une cartographie intime des visages qui nous traversent." },
+  { title: "Le Gorille ou l'impossibilité d'être humain", blurb: "Création 2019 — Adaptation libre de Kafka. Un théâtre de corps à la lisière du grotesque et du politique." },
+];
+
+function App() {
+  const [values, set] = (window.useTweaks || ((d) => [d, () => {}]))(TWEAK_DEFAULTS);
+
+  return (
+    <div>
+      <Header />
+      <main>
+        <HeroOverlay imageSrc={IMAGES[values.heroImage] || IMAGES.liberty} />
+        <ShowsOverlay
+          imageSrc={IMAGES[values.showsImage] || IMAGES.pier}
+          shows={SHOWS}
+          showImages={SHOW_IMAGES}
+          active={values.activeShow}
+        />
+        <DatesBlock />
+      </main>
+      <Footer />
+
+      {window.TweaksPanel && (
+        <window.TweaksPanel title="Tweaks">
+          <window.TweakSection label="Hero" />
+          <window.TweakSelect
+            label="Image hero"
+            value={values.heroImage}
+            onChange={v => set('heroImage', v)}
+            options={[
+              { value: 'liberty', label: 'Liberté (mer)' },
+              { value: 'stage', label: 'Scène' },
+              { value: 'street', label: 'Rue' },
+              { value: 'portrait', label: 'Portrait' },
+            ]}
+          />
+          <window.TweakSelect
+            label="Image spectacles"
+            value={values.showsImage}
+            onChange={v => set('showsImage', v)}
+            options={[
+              { value: 'pier', label: 'Digue' },
+              { value: 'street', label: 'Rue' },
+              { value: 'stage', label: 'Scène' },
+              { value: 'liberty', label: 'Liberté' },
+            ]}
+          />
+          <window.TweakSection label="Mouvement" />
+          <window.TweakSlider
+            label="Vitesse marquee"
+            value={values.marqueeSpeed}
+            onChange={v => set('marqueeSpeed', v)}
+            min={10} max={80} step={2}
+            unit="s"
+          />
+          <window.TweakSection label="Spectacles" />
+          <window.TweakRadio
+            label="Actif"
+            value={values.activeShow}
+            onChange={v => set('activeShow', +v)}
+            options={SHOWS.map((s, i) => ({ value: i, label: String(i+1) }))}
+          />
+        </window.TweaksPanel>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
