@@ -4,7 +4,7 @@ Premier trimestre 2026 · v1.0
 
 Design system de la compagnie de théâtre **À l'ombre des vivants** — basée à Bagnolet (93), création 2026 : *The Beatification of Area Boy*, opéra urbain d'après Wole Soyinka.
 
-Ce design system est une recréation / extension Claude Design de la **source de vérité** — le repo GitHub [`riyot/design`](https://github.com/riyot/design) (dossier `design-system/`). Les fichiers originaux sont conservés dans [`source/`](./source/) pour référence.
+Repo : [codeberg.org/reverant/design](https://codeberg.org/reverant/design)
 
 ---
 
@@ -19,47 +19,20 @@ Toute décision visuelle se valide contre ces 4 principes. En cas de doute, on r
 
 ---
 
-## Sources
+## Structure du repo
 
-- **Repo GitHub** : `riyot/design` — branche `main`, dossier `design-system/`.
-
----
-
-## Index du dossier
-
-| Fichier / dossier | Contenu |
+| Dossier / fichier | Contenu |
 |---|---|
-| `README.md` | Ce fichier — contexte, principes, content + visual foundations, iconography. |
-| `SKILL.md` | Skill déclarée pour Claude Code / agents IA. |
-| `colors_and_type.css` | Tokens CSS (couleurs, typo, espacements, radii, motion). À importer directement. |
-| `fonts/` | Oswald + Cabin (variable + statiques). |
-| `assets/` | Icônes SVG, placeholders images. |
-| `preview/` | Cartes HTML (17) pour l'onglet Design System. |
-| `ui_kits/website/` | Recréation React du site — Home / Spectacle / Contact cliquables. |
-| `source/` | Copie intégrale du repo `riyot/design` (source de vérité). |
-- **Composants de référence** : `source/03-components/index.html` (bibliothèque complète).
-- **Templates papier** : `source/05-papier/` (dossier artistique A4, programme A5).
-- **Templates social** : `source/06-social/` (posts carrés, stories 9:16).
-- **Exemples live** : `source/07-exemples/` (page contact, page spectacle).
-- **Compte Instagram** : [@a_lombre_des_vivants](https://www.instagram.com/a_lombre_des_vivants/).
-- **Contact** : cieaodv@gmail.com · 105 rue Jules Ferry, 93170 Bagnolet.
+| `foundations/` | Source de vérité — `tokens.css`, `tokens.json`, `colors_and_type.css` |
+| `components/` | Composants JSX réutilisables + bibliothèque HTML (`index.html`) |
+| `web/` | Site internet — pages HTML, assets (images + icônes SVG), ui_kits |
+| `print/` | Supports imprimés — dossier artistique A4, programme de salle A5 |
+| `social/` | Réseaux sociaux — posts carrés, stories 9:16 |
+| `preview/` | Aperçus design system (17 cartes HTML) + exemples de pages |
+| `README.md` | Ce fichier — contexte, principes, fondations visuelles, iconographie |
 
----
-
-## Manifeste du dossier (index)
-
-| Fichier | Contenu |
-|---|---|
-| `README.md` | Ce fichier. Principes, fondations, iconographie. |
-| `SKILL.md` | Skill Agent compatible Claude Code. |
-| `colors_and_type.css` | Variables CSS + classes sémantiques (`.h1`, `.body`, `.label`, etc.). |
-| `tokens.css` | Tokens originaux (préfixe `--adv-*`). |
-| `tokens.json` | Tokens au format W3C Design Tokens. |
-| `fonts/` | Les fonts sont servies via Google Fonts CDN (Oswald + Cabin). Pas de fichier local. |
-| `assets/` | Icônes SVG inline (copiées depuis `source/03-components`). |
-| `preview/` | Cartes HTML pour l'onglet Design System. |
-| `ui_kits/website/` | UI kit du site web de la compagnie — écrans interactifs. |
-| `source/` | Copie intégrale du repo `riyot/design` (réference, ne pas éditer). |
+- **Compte Instagram** : [@a_lombre_des_vivants](https://www.instagram.com/a_lombre_des_vivants/)
+- **Contact** : cieaodv@gmail.com · 105 rue Jules Ferry, 93170 Bagnolet
 
 ---
 
@@ -201,7 +174,7 @@ Les cartes sont **dépouillées** :
 - **Icons inline SVG, stroke 1.6 px, viewBox 24×24, currentColor.** C'est la règle absolue.
 - **Angles arrondis discrets** : `stroke-linecap="round"`, `stroke-linejoin="round"`.
 - **Pas de fill** sauf nécessité (point sur le i d'Instagram).
-- Le jeu d'icônes internes est **petit et ad hoc** — uniquement ce qui sert vraiment : mail, instagram, plus, arrow-up, external, location, calendar, clock. Copiées depuis `source/03-components/index.html` vers `assets/icons/`.
+- Le jeu d'icônes internes est **petit et ad hoc** — uniquement ce qui sert vraiment : mail, instagram, plus, arrow-up, external, location, calendar, clock. Fichiers dans `web/assets/icons/`.
 
 ### Emoji et unicode
 
