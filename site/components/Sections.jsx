@@ -20,7 +20,7 @@ function Header() {
         color: 'inherit', textDecoration: 'none',
       }}>
         <img
-          src="uploads/assets/logo.png"
+          src="uploads/assets/global-logo.png"
           alt="À l'ombre des vivants"
           style={{ width: 36, height: 36, objectFit: 'contain' }}
         />
