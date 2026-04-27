@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Beatification of Area Boy · À l'ombre des vivants</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #0a0a0a; font-family: 'Cabin', sans-serif; -webkit-font-smoothing: antialiased; }
+  @keyframes advScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes advFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  a { color: inherit; }
+  ::selection { background: #0a0a0a; color: #fff; }
+
+  body > div#root > div > header > a > span:last-child,
+  body > div#root > div > header > nav > a {
+    white-space: nowrap;
+  }
+  @media (max-width: 1100px) {
+    body > div#root > div > header > nav { gap: 22px !important; }
+    body > div#root > div > header > nav > a { font-size: 12px !important; }
+  }
+  @media (max-width: 720px) {
+    body > div#root > div > header { padding: 14px 20px !important; }
+    body > div#root > div > header > a > span:last-child { font-size: 11px !important; }
+    body > div#root > div > header > a > span:first-child {
+      width: 30px !important; height: 30px !important; font-size: 11px !important;
+    }
+    body > div#root > div > header > nav { gap: 14px !important; }
+    body > div#root > div > header > nav > a { font-size: 11px !important; }
+  }
+  @media (max-width: 520px) {
+    body > div#root > div > header > nav > a:nth-child(1),
+    body > div#root > div > header > nav > a:nth-child(3) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    main > section:nth-child(1) {
+      padding: 32px 56px 0 !important;
+    }
+    main > section:nth-child(1) button[aria-label^="Image"] {
+      left: 8px !important;
+    }
+    main > section:nth-child(1) button[aria-label="Image suivante"] {
+      left: auto !important; right: 8px !important;
+    }
+    main h1 {
+      white-space: normal !important;
+    }
+    main [data-two-col] {
+      grid-template-columns: 1fr !important;
+      gap: 36px !important;
+    }
+  }
+
+  @media (max-width: 900px) {
+    #contact > div:first-child {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 32px !important;
+    }
+    #contact > div:first-child > div:first-child {
+      grid-column: 1 / -1 !important;
+    }
+  }
+  @media (max-width: 520px) {
+    #contact { padding: 56px 24px 32px !important; }
+    #contact > div:first-child {
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+    #contact > div:last-child {
+      flex-direction: column !important; gap: 8px !important;
+      align-items: flex-start !important; text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="components/Sections.jsx"></script>
+<script type="text/babel" src="components/SpectacleAreaBoy.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <div>
+      <Header />
+      <main>
+        <AreaBoyCarousel />
+        <AreaBoyMarquee speed={40} />
+        <AreaBoyTitleBar />
+        <AreaBoyIntention />
+        <AreaBoyCredits />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

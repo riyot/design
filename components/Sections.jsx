@@ -3,7 +3,29 @@
 
 // Site header — wordmark left, nav right, always solid white
 function Header() {
-  const links = ['La compagnie', 'Spectacles', 'Action culturelle', 'Contact'];
+  const SPECTACLES = [
+    { label: 'Fauves', href: 'Fauves.html' },
+    { label: 'The Beatification of Area Boy', href: 'The Beatification of Area Boy.html' },
+    { label: 'Sur mon visage', href: 'Sur mon visage.html' },
+    { label: "Le Gorille ou l'impossibilité d'être humain", href: 'Le Gorille.html' },
+  ];
+  const [openSpectacles, setOpenSpectacles] = React.useState(false);
+  const closeTimer = React.useRef(null);
+
+  const open  = () => { clearTimeout(closeTimer.current); setOpenSpectacles(true); };
+  const close = () => { closeTimer.current = setTimeout(() => setOpenSpectacles(false), 140); };
+
+  const linkBase = {
+    fontFamily: "'Cabin', sans-serif",
+    fontSize: 13, fontWeight: 600,
+    letterSpacing: '0.04em',
+    color: 'inherit', textDecoration: 'none',
+    paddingBottom: 2,
+    borderBottom: '1px solid transparent',
+    transition: 'border-color .2s',
+    cursor: 'pointer',
+  };
+
   return (
     <header style={{
       position: 'sticky', top: 0, zIndex: 50,
@@ -15,7 +37,7 @@ function Header() {
       padding: '18px 32px',
       color: '#0a0a0a',
     }}>
-      <a href="#home" style={{
+      <a href="Accueil.html" style={{
         display: 'flex', alignItems: 'center', gap: 14,
         color: 'inherit', textDecoration: 'none',
       }}>
@@ -33,20 +55,84 @@ function Header() {
         </span>
       </a>
       <nav style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
-        {links.map(l => (
-          <a key={l} href={`#${l.toLowerCase().replace(/\s+/g,'-')}`} style={{
-            fontFamily: "'Cabin', sans-serif",
-            fontSize: 13, fontWeight: 600,
-            letterSpacing: '0.04em',
-            color: 'inherit', textDecoration: 'none',
-            paddingBottom: 2,
-            borderBottom: '1px solid transparent',
-            transition: 'border-color .2s',
-          }}
-          onMouseEnter={e => e.currentTarget.style.borderBottomColor = 'currentColor'}
-          onMouseLeave={e => e.currentTarget.style.borderBottomColor = 'transparent'}
-          >{l}</a>
-        ))}
+        <a href="La Compagnie.html" style={linkBase}
+           onMouseEnter={e => e.currentTarget.style.borderBottomColor = 'currentColor'}
+           onMouseLeave={e => e.currentTarget.style.borderBottomColor = 'transparent'}>
+          La compagnie
+        </a>
+
+        {/* Spectacles — dropdown */}
+        <div
+          style={{ position: 'relative' }}
+          onMouseEnter={open}
+          onMouseLeave={close}
+          onFocus={open}
+          onBlur={close}
+        >
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={openSpectacles}
+            onClick={() => setOpenSpectacles(v => !v)}
+            style={{
+              ...linkBase,
+              background: 'transparent', border: 0,
+              borderBottom: '1px solid transparent',
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '0 0 2px',
+            }}
+            onMouseEnter={e => e.currentTarget.style.borderBottomColor = 'currentColor'}
+            onMouseLeave={e => e.currentTarget.style.borderBottomColor = 'transparent'}
+          >
+            Spectacles
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"
+                 style={{
+                   transition: 'transform .2s',
+                   transform: openSpectacles ? 'rotate(180deg)' : 'none',
+                 }}>
+              <path d="M2 4 L5 7 L8 4" fill="none" stroke="currentColor"
+                    strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          {openSpectacles && (
+            <div role="menu" style={{
+              position: 'absolute', top: 'calc(100% + 14px)', right: 0,
+              minWidth: 280,
+              background: '#ffffff',
+              border: '1px solid #0a0a0a',
+              padding: '12px 0',
+              fontFamily: "'Cabin', sans-serif",
+              fontSize: 14,
+              animation: 'advFadeUp .2s ease-out',
+            }}>
+              {SPECTACLES.map(s => (
+                <a key={s.label} href={s.href} role="menuitem"
+                   style={{
+                     display: 'block',
+                     padding: '10px 22px',
+                     color: '#0a0a0a',
+                     textDecoration: 'none',
+                     transition: 'background .15s',
+                   }}
+                   onMouseEnter={e => e.currentTarget.style.background = '#f2f2f2'}
+                   onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <a href="Action Culturelle.html" style={linkBase}
+           onMouseEnter={e => e.currentTarget.style.borderBottomColor = 'currentColor'}
+           onMouseLeave={e => e.currentTarget.style.borderBottomColor = 'transparent'}>
+          Action culturelle
+        </a>
+        <a href="Contact.html" style={linkBase}
+           onMouseEnter={e => e.currentTarget.style.borderBottomColor = 'currentColor'}
+           onMouseLeave={e => e.currentTarget.style.borderBottomColor = 'transparent'}>
+          Contact
+        </a>
       </nav>
     </header>
   );
@@ -257,60 +343,77 @@ function CompagnieBlock() {
 }
 
 // Dates to come
-function DatesBlock() {
-  const dates = [
+function DatesBlock({
+  dates,
+  title = 'Prochaines représentations',
+  eyebrow = 'Saison 2025 — 2026',
+  variant = 'full',  // 'full' | 'compact'
+  showColumn = true,
+  flush = false,  // when true: no outer margin (for placement inside grids)
+}) {
+  const defaultDates = [
     { date: '8 & 9 juillet 2026', show: 'Présentation professionnelle de Fauves', place: 'Grenier à sel, Avignon (84)', status: 'À venir' },
     { date: '5, 6 & 7 mai 2026', show: 'Sur mon visage', place: "L'Atelier du plateau, Paris (75)", status: 'Réserver' },
   ];
+  const rows = dates || defaultDates;
+  const compact = variant === 'compact';
   return (
     <section id="dates" style={{
       background: '#ffffff', color: '#0a0a0a',
-      padding: '120px 48px',
+      padding: compact ? '0 32px' : '120px 48px',
+      maxWidth: compact ? 920 : 'none',
+      margin: compact ? (flush ? 0 : '64px auto 0') : 0,
     }}>
-      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 64, flexWrap: 'wrap', gap: 24 }}>
+      <div style={{ maxWidth: compact ? 'none' : 1280, margin: '0 auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: compact ? 24 : 64, flexWrap: 'wrap', gap: 24 }}>
           <h2 style={{
             fontFamily: "'Oswald', sans-serif",
-            fontWeight: 500,
-            fontSize: 'clamp(28px, 3.6vw, 52px)',
+            fontWeight: compact ? 600 : 500,
+            fontSize: compact ? 18 : 'clamp(28px, 3.6vw, 52px)',
             lineHeight: 1,
-            letterSpacing: '-0.01em',
+            letterSpacing: compact ? '0.04em' : '-0.01em',
             textTransform: 'uppercase',
             margin: 0,
             whiteSpace: 'nowrap',
-          }}>
-            Prochaines représentations
-          </h2>
-          <p style={{
-            fontFamily: "'Cabin', sans-serif",
-            fontSize: 12, fontWeight: 600,
-            letterSpacing: '0.22em', textTransform: 'uppercase',
-            margin: 0, color: '#525252',
-          }}>Saison 2025 — 2026</p>
+          }}>{title}</h2>
+          {!compact && eyebrow && (
+            <p style={{
+              fontFamily: "'Cabin', sans-serif",
+              fontSize: 12, fontWeight: 600,
+              letterSpacing: '0.22em', textTransform: 'uppercase',
+              margin: 0, color: '#525252',
+            }}>{eyebrow}</p>
+          )}
         </div>
         <div style={{ borderTop: '1px solid #0a0a0a' }}>
-          {dates.map((d, i) => (
+          {rows.map((d, i) => (
             <div key={i} style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 2fr auto',
-              gap: 32, alignItems: 'baseline',
-              padding: '28px 0',
+              gridTemplateColumns: showColumn ? (compact ? '1fr 1.4fr' : '1fr 2fr auto') : (compact ? '1fr 1.4fr' : '1fr 2fr auto'),
+              gap: compact ? 16 : 32, alignItems: 'baseline',
+              padding: compact ? '14px 0' : '28px 0',
               borderBottom: '1px solid #0a0a0a',
               fontFamily: "'Cabin', sans-serif",
-              fontSize: 20,
+              fontSize: compact ? 14 : 20,
             }}>
               <strong style={{ fontWeight: 600 }}>{d.date}</strong>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 500, fontSize: 26, textTransform: 'uppercase', letterSpacing: '-0.01em' }}>{d.show}</span>
-                <span style={{ color: '#525252', fontSize: 16 }}>{d.place}</span>
-              </div>
-              <a href="#" style={{
-                color: d.status === 'Complet' ? '#a3a3a3' : '#0a0a0a',
-                textDecoration: d.status === 'Réserver' ? 'underline' : 'none',
-                fontSize: 14, fontWeight: 600,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                pointerEvents: d.status === 'Complet' ? 'none' : 'auto',
-              }}>{d.status} {d.status === 'Réserver' ? '↗' : ''}</a>
+              {compact ? (
+                <span style={{ color: '#525252' }}>{d.place || d.show}</span>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <span style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 500, fontSize: 26, textTransform: 'uppercase', letterSpacing: '-0.01em' }}>{d.show}</span>
+                  <span style={{ color: '#525252', fontSize: 16 }}>{d.place}</span>
+                </div>
+              )}
+              {!compact && (
+                <a href="#" style={{
+                  color: d.status === 'Complet' ? '#a3a3a3' : '#0a0a0a',
+                  textDecoration: d.status === 'Réserver' ? 'underline' : 'none',
+                  fontSize: 14, fontWeight: 600,
+                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  pointerEvents: d.status === 'Complet' ? 'none' : 'auto',
+                }}>{d.status} {d.status === 'Réserver' ? '↗' : ''}</a>
+              )}
             </div>
           ))}
         </div>

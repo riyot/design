@@ -27,17 +27,21 @@ function PhotoFrame({ children, src, alt, tone = 'cool', style }) {
 }
 
 function HeroOverlay({ imageSrc }) {
+  // Header + hero = 100% de la hauteur de l'écran
   return (
     <section style={{
       position: 'relative',
       width: '100%',
-      aspectRatio: '16/9',
-      minHeight: 600,
+      height: 'calc(100vh - 73px)',
+      minHeight: 520,
       overflow: 'hidden',
       background: '#0a0a0a',
     }}>
       {/* Background photo */}
-      <PhotoFrame src={imageSrc} alt="Photo documentaire" tone="cool">
+      <PhotoFrame src={imageSrc} alt="Photo documentaire" tone="cool" style={{
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}>
         {/* Subtle top-to-bottom darkening for legibility — kept minimal per DS */}
         <div style={{
           position: 'absolute', inset: 0,
@@ -51,7 +55,7 @@ function HeroOverlay({ imageSrc }) {
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gridTemplateRows: '1fr 1fr',
-        padding: '6vw 5vw',
+        padding: '4vh 5vw',
         color: '#fff',
         fontFamily: "'Oswald', sans-serif",
         fontWeight: 600,
@@ -61,14 +65,14 @@ function HeroOverlay({ imageSrc }) {
       }}>
         <div style={{
           gridColumn: '1', gridRow: '1',
-          fontSize: 'clamp(72px, 11vw, 180px)',
+          fontSize: 'clamp(56px, min(11vw, 18vh), 180px)',
           alignSelf: 'start',
         }}>
           À<br/>l'ombre
         </div>
         <div style={{
           gridColumn: '2', gridRow: '2',
-          fontSize: 'clamp(72px, 11vw, 180px)',
+          fontSize: 'clamp(56px, min(11vw, 18vh), 180px)',
           alignSelf: 'end',
           justifySelf: 'end',
           textAlign: 'right',

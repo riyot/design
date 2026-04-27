@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:20px;background:#fff;font-family:var(--font-body);color:#0a0a0a;}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
+.field{width:100%;max-width:420px;padding:10px 12px;border:1px solid #0a0a0a;border-radius:2px;font:inherit;font-size:14px;background:#fff;color:#0a0a0a;margin-bottom:12px;box-sizing:border-box;}
+.field:focus{outline:2px solid #0a0a0a;outline-offset:2px;}
+textarea.field{min-height:70px;resize:vertical;}
+.row{display:flex;gap:10px;max-width:420px;align-items:center;}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;}
+.chk input{accent-color:#0a0a0a;width:16px;height:16px;}
+</style></head><body>
+<label>Nom</label>
+<input class="field" value="Marion Suzanne">
+<label>Message</label>
+<textarea class="field">Bonjour, je souhaite programmer…</textarea>
+<div class="row">
+  <label class="chk"><input type="checkbox" checked>Recevoir la newsletter</label>
+</div>
+</body></html>
